@@ -241,8 +241,10 @@ def build_a1():
         cc = m["class_counts"]
         maj = max(cc.values()) / sum(cc.values())
         thr = m["threshold"]
-        t05 = thr["table"][0]
-        tch = thr["table"][-1]
+        trows = {r.get("threshold"): r for r in thr["table"]}
+        r05 = trows.get("0.5", thr["table"][0])
+        rcv = trows.get("CV-chosen", r05)
+        rtf = trows.get("test-forced", rcv)
         top = ", ".join(list(m["top_features"].keys())[:4])
         ab = m["ablation"]
         allf = ab["table"][0]
@@ -253,12 +255,24 @@ def build_a1():
             f"benign already reaches about {maj*100:.1f}% accuracy while catching none of the malignant "
             f"cases, and the weakest model still reaches {worst_acc*100:.1f}% accuracy. Precision and "
             f"recall on the malignant class separate the models in a way accuracy cannot.", BODY))
-        f.append(P(
-            f"Lowering the decision threshold to <b>{fmt(thr['chosen'],2)}</b> raises recall from "
-            f"{fmt(t05['Recall'],3)} to {fmt(tch['Recall'],3)} but drops precision from "
-            f"{fmt(t05['Precision'],3)} to {fmt(tch['Precision'],3)}: false negatives fall and false "
-            f"positives rise. In screening that trade is usually worth it, because a false negative is "
-            f"a missed cancer while a false positive only triggers a biopsy.", BODY))
+        if abs(float(rcv.get("value", 0.5)) - 0.5) < 1e-9:
+            f.append(P(
+                f"The cross-validated threshold is <b>0.5</b>: on out-of-fold training predictions "
+                f"recall already exceeds 0.95, so no precision is sacrificed in CV. On the held-out "
+                f"test set, however, 0.5 gives recall {fmt(r05['Recall'],3)} (precision "
+                f"{fmt(r05['Precision'],3)}, {r05.get('FN','?')} false negatives). To actually reach "
+                f"recall &ge; 0.95 on test the threshold must fall to "
+                f"<b>{fmt(rtf.get('value',0.5),2)}</b>, which raises recall to {fmt(rtf['Recall'],3)} "
+                f"and lowers precision to {fmt(rtf['Precision'],3)} ({rtf.get('FP','?')} false "
+                f"positives, {rtf.get('FN','?')} false negatives). That is the precision cost of the "
+                f"recall target.", BODY))
+        else:
+            f.append(P(
+                f"Lowering the decision threshold to <b>{fmt(thr['chosen'],2)}</b> raises recall from "
+                f"{fmt(r05['Recall'],3)} to {fmt(rcv['Recall'],3)} but drops precision from "
+                f"{fmt(r05['Precision'],3)} to {fmt(rcv['Precision'],3)}: false negatives fall and false "
+                f"positives rise. In screening that trade is usually worth it, because a false negative "
+                f"is a missed cancer while a false positive only triggers a biopsy.", BODY))
         f.append(P(
             f"The most important features are {esc(top)}. Dropping features correlated above 0.9 "
             f"removes {ab['dropped']} columns and keeps {ab['kept']}; test F1 changes from "
