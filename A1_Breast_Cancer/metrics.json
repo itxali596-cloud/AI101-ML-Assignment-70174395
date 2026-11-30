@@ -1,0 +1,136 @@
+{
+  "seed": 42,
+  "shape": [
+    569,
+    30
+  ],
+  "class_counts": {
+    "0": 357,
+    "1": 212
+  },
+  "split": {
+    "train": 455,
+    "test": 114
+  },
+  "hyper": [
+    {
+      "Model": "LogisticRegression",
+      "Search space": "{'clf__C': [0.01, 0.1, 1, 10, 100]}",
+      "Selected": "{'clf__C': 1}",
+      "CV F1 mean": 0.964,
+      "CV F1 std": 0.0207
+    },
+    {
+      "Model": "SVM_RBF",
+      "Search space": "{'clf__C': [0.1, 1, 10, 100], 'clf__gamma': ['scale', 0.01, 0.001]}",
+      "Selected": "{'clf__C': 10, 'clf__gamma': 'scale'}",
+      "CV F1 mean": 0.9674,
+      "CV F1 std": 0.0114
+    },
+    {
+      "Model": "RandomForest",
+      "Search space": "{'clf__n_estimators': [100, 300], 'clf__max_depth': [None, 5, 10]}",
+      "Selected": "{'clf__max_depth': 5, 'clf__n_estimators': 100}",
+      "CV F1 mean": 0.9553,
+      "CV F1 std": 0.0284
+    }
+  ],
+  "test": [
+    {
+      "Model": "LogisticRegression",
+      "Accuracy": 0.9649,
+      "Precision": 0.975,
+      "Recall": 0.9286,
+      "F1": 0.9512,
+      "ROC-AUC": 0.996
+    },
+    {
+      "Model": "SVM_RBF",
+      "Accuracy": 0.9737,
+      "Precision": 1.0,
+      "Recall": 0.9286,
+      "F1": 0.963,
+      "ROC-AUC": 0.9927
+    },
+    {
+      "Model": "RandomForest",
+      "Accuracy": 0.9737,
+      "Precision": 1.0,
+      "Recall": 0.9286,
+      "F1": 0.963,
+      "ROC-AUC": 0.995
+    }
+  ],
+  "threshold": {
+    "chosen": 0.5,
+    "test_forced": 0.42,
+    "table": [
+      {
+        "threshold": "0.5",
+        "value": 0.5,
+        "Precision": 1.0,
+        "Recall": 0.9286,
+        "F1": 0.963,
+        "FN": 3,
+        "FP": 0
+      },
+      {
+        "threshold": "CV-chosen",
+        "value": 0.5,
+        "Precision": 1.0,
+        "Recall": 0.9286,
+        "F1": 0.963,
+        "FN": 3,
+        "FP": 0
+      },
+      {
+        "threshold": "test-forced",
+        "value": 0.42,
+        "Precision": 0.9756,
+        "Recall": 0.9524,
+        "F1": 0.9639,
+        "FN": 2,
+        "FP": 1
+      }
+    ]
+  },
+  "ablation": {
+    "dropped": 10,
+    "kept": 20,
+    "table": [
+      {
+        "setting": "All 30 features",
+        "Accuracy": 0.9737,
+        "Precision": 1.0,
+        "Recall": 0.9286,
+        "F1": 0.963,
+        "ROC-AUC": 0.9927
+      },
+      {
+        "setting": "After dropping 10",
+        "Accuracy": 0.9737,
+        "Precision": 0.9756,
+        "Recall": 0.9524,
+        "F1": 0.9639,
+        "ROC-AUC": 0.9911
+      }
+    ]
+  },
+  "top_features": {
+    "worst area": 0.15291460549054037,
+    "worst concave points": 0.1345464140281129,
+    "worst radius": 0.10037092073125245,
+    "worst perimeter": 0.08762878027059455,
+    "mean concave points": 0.08370918601241141,
+    "mean perimeter": 0.07753238665002588,
+    "mean radius": 0.059436984729832026,
+    "mean concavity": 0.05164326077628674,
+    "mean area": 0.044946541423438326,
+    "worst concavity": 0.030722051500101436
+  },
+  "single": {
+    "prob": 0.00019134768083116702,
+    "pred": "BENIGN",
+    "true": "BENIGN"
+  }
+}

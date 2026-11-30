@@ -2,8 +2,7 @@
 
 **Student:** Ali Khalid — **Roll No.:** 70174395 — **Section:** A
 
-I used an AI coding assistant (opencode, model `deepseek-v4.1-flash-free`) for the
-following specific purposes:
+I used Claude (Anthropic) for the following specific purposes:
 
 * scaffolding the repository structure and the boilerplate of the three notebooks
   (imports, plotting, metric helpers);

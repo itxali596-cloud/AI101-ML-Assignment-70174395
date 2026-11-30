@@ -1,0 +1,166 @@
+{
+  "seed": 42,
+  "raw_rows": 23486,
+  "rows_after_cleaning": 22641,
+  "rows_removed": 845,
+  "split": {
+    "train": 15848,
+    "val": 3396,
+    "test": 3397
+  },
+  "rating_counts": {
+    "1": 821,
+    "2": 1549,
+    "3": 2823,
+    "4": 4908,
+    "5": 12540
+  },
+  "val": [
+    {
+      "Model": "LogReg C=1 cw=balanced",
+      "Accuracy": 0.5975,
+      "Macro-F1": 0.4398,
+      "Weighted-F1": 0.6077,
+      "Ordinal MAE": 0.505
+    },
+    {
+      "Model": "LinearSVM C=0.05 cw=balanced",
+      "Accuracy": 0.6352,
+      "Macro-F1": 0.4388,
+      "Weighted-F1": 0.6169,
+      "Ordinal MAE": 0.4703
+    },
+    {
+      "Model": "LogReg C=10 cw=balanced",
+      "Accuracy": 0.5992,
+      "Macro-F1": 0.434,
+      "Weighted-F1": 0.6035,
+      "Ordinal MAE": 0.4991
+    },
+    {
+      "Model": "LinearSVM C=0.5 cw=balanced",
+      "Accuracy": 0.619,
+      "Macro-F1": 0.4251,
+      "Weighted-F1": 0.6109,
+      "Ordinal MAE": 0.4947
+    },
+    {
+      "Model": "LogReg C=10 cw=None",
+      "Accuracy": 0.6222,
+      "Macro-F1": 0.4196,
+      "Weighted-F1": 0.6044,
+      "Ordinal MAE": 0.4782
+    },
+    {
+      "Model": "LinearSVM C=0.5 cw=None",
+      "Accuracy": 0.6349,
+      "Macro-F1": 0.4135,
+      "Weighted-F1": 0.6034,
+      "Ordinal MAE": 0.4759
+    },
+    {
+      "Model": "LogReg C=1 cw=None",
+      "Accuracy": 0.6458,
+      "Macro-F1": 0.4048,
+      "Weighted-F1": 0.6089,
+      "Ordinal MAE": 0.4682
+    },
+    {
+      "Model": "LinearSVM C=0.05 cw=None",
+      "Accuracy": 0.6216,
+      "Macro-F1": 0.334,
+      "Weighted-F1": 0.556,
+      "Ordinal MAE": 0.5559
+    },
+    {
+      "Model": "RandomForest n=200 cw=balanced",
+      "Accuracy": 0.5854,
+      "Macro-F1": 0.2619,
+      "Weighted-F1": 0.4732,
+      "Ordinal MAE": 0.6811
+    },
+    {
+      "Model": "RandomForest n=200 cw=None",
+      "Accuracy": 0.5889,
+      "Macro-F1": 0.2415,
+      "Weighted-F1": 0.4786,
+      "Ordinal MAE": 0.6658
+    }
+  ],
+  "test": [
+    {
+      "Model": "LogReg C=1 cw=balanced",
+      "Accuracy": 0.6176,
+      "Macro-F1": 0.474,
+      "Weighted-F1": 0.6287,
+      "Ordinal MAE": 0.479
+    },
+    {
+      "Model": "LinearSVM C=0.05 cw=balanced",
+      "Accuracy": 0.6438,
+      "Macro-F1": 0.4637,
+      "Weighted-F1": 0.6283,
+      "Ordinal MAE": 0.4566
+    },
+    {
+      "Model": "RandomForest n=200 cw=balanced",
+      "Accuracy": 0.5852,
+      "Macro-F1": 0.2572,
+      "Weighted-F1": 0.474,
+      "Ordinal MAE": 0.6841
+    }
+  ],
+  "best_model": "LogReg C=1 cw=balanced",
+  "per_class_recall": {
+    "1": 0.43089430894308944,
+    "2": 0.34051724137931033,
+    "3": 0.42924528301886794,
+    "4": 0.4735413839891452,
+    "5": 0.7628920786815524
+  },
+  "ablation": [
+    {
+      "Features": "Structured only",
+      "Accuracy": 0.27877539005004415,
+      "Macro-F1": 0.20147160488464536,
+      "Weighted-F1": 0.3194059073987926,
+      "Ordinal MAE": 1.4757138651751545
+    },
+    {
+      "Features": "Text only",
+      "Accuracy": 0.6184869002060642,
+      "Macro-F1": 0.4681870907675824,
+      "Weighted-F1": 0.6303891572259209,
+      "Ordinal MAE": 0.47836326170150134
+    },
+    {
+      "Features": "Combined",
+      "Accuracy": 0.6176037680306152,
+      "Macro-F1": 0.4739521565424553,
+      "Weighted-F1": 0.6287113864452597,
+      "Ordinal MAE": 0.47895201648513397
+    }
+  ],
+  "three_class": {
+    "accuracy": 0.8015896379158081,
+    "macro_f1": 0.6286312762176078
+  },
+  "error_examples": [
+    {
+      "Rating": 5,
+      "predicted": 4,
+      "text": "beautiful and unique. this dress is gorgeous in color and print; i think it can be styled as eclectic or elegant as you'd like. definitely runs big in the shoulder/bodice area, so i sized down."
+    },
+    {
+      "Rating": 5,
+      "predicted": 4,
+      "text": "gorgeous embroidery and lace!. i tried this on at the store and i agree with the other reviewwers on the sizing. instead of purchasing my usual size 6, i bought the size 8 as it was indeed a bit tight in the chest for my 34d chest but it was no biggie as they had my size. i love all the embroidery and lace, the length, color and detail on this one. it's also soft and made from cotton so it will be just perfect for summertime and will look adorable with tights and boots and a cardi or jean jacket in the fall:)"
+    },
+    {
+      "Rating": 4,
+      "predicted": 5,
+      "text": "great fabric and detail. since several reviews said that this dress ran small online, i decided to go to my local retailer store to try this on in person. i am 5\"6\", 120 lbs. and normally a 0 or 2. the 2 worked perfectly. i loved the red version online but thought the green was better for me in person (the red is a tomato red and was more overpowering on my fair skin). the green also has light blue in the detail print so maybe good if you have blue eyes. no problems with the zippers on the ones i tried at the store."
+    }
+  ],
+  "demo_prediction": 3
+}

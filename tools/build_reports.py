@@ -136,7 +136,7 @@ def header_flowables(task):
 def disclosure_flowables():
     return [
         P("AI Use Disclosure", SECT),
-        P("I used an AI coding assistant (opencode) for scaffolding the repository and notebook "
+        P("I used Claude (Anthropic) for scaffolding the repository and notebook "
           "boilerplate, debugging Python/PyTorch errors, and drafting this report layout and wording. "
           "The affected notebook cells and report sections were verified by running every notebook top "
           "to bottom and checking each number against the saved output and <i>metrics.json</i>. All "
