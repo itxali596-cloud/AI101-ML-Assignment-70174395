@@ -1,0 +1,134 @@
+{
+  "seed": 42,
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "train_pairs": 50000,
+  "val_pairs": 1331,
+  "test_pairs": 2000,
+  "en_vocab_full": 31919,
+  "ur_vocab_full": 19785,
+  "vocab_cap": 8000,
+  "mean_len_en": 13.8885,
+  "median_len_en": 13.0,
+  "mean_len_ur": 16.07912,
+  "median_len_ur": 15.0,
+  "oov_en": 0.12083658237718614,
+  "oov_ur": 0.07353859677531287,
+  "train_minutes": 12.62476038535436,
+  "params_millions": 24.87328,
+  "results": [
+    {
+      "Model": "GRU+attention, greedy",
+      "sacreBLEU": 2.29,
+      "chrF": 16.13
+    },
+    {
+      "Model": "GRU+attention, beam k=4",
+      "sacreBLEU": 3.33,
+      "chrF": 17.78
+    },
+    {
+      "Model": "MarianMT (pretrained), beam k=4",
+      "sacreBLEU": 26.73,
+      "chrF": 43.99
+    }
+  ],
+  "by_length": [
+    {
+      "length (words)": "1-5",
+      "n": 446,
+      "BLEU greedy": 0.12,
+      "BLEU beam": 0.43,
+      "BLEU Marian": 27.93
+    },
+    {
+      "length (words)": "6-10",
+      "n": 457,
+      "BLEU greedy": 0.81,
+      "BLEU beam": 1.14,
+      "BLEU Marian": 25.0
+    },
+    {
+      "length (words)": "11-20",
+      "n": 469,
+      "BLEU greedy": 2.81,
+      "BLEU beam": 3.53,
+      "BLEU Marian": 24.82
+    },
+    {
+      "length (words)": "21+",
+      "n": 619,
+      "BLEU greedy": 4.06,
+      "BLEU beam": 4.88,
+      "BLEU Marian": 27.09
+    }
+  ],
+  "unk_share": 0.443,
+  "repeat_share": 0.379,
+  "examples": [
+    {
+      "source": "My 50 hours of community service meant cleaning a city I didn't care about.",
+      "reference": "کے بارے میں میں پرواہ نہیں ایک شہر کی صفائی کا مطلب کمیونٹی کی خدمت میری 50 گھنٹے",
+      "Model 1 (beam)": "<unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>",
+      "Model 2 (Marian)": "کمیونٹی سروس کے 50 گھنٹے کا مطلب تھا کہ میں نے اس شہر کی صفائی نہیں کی تھی."
+    },
+    {
+      "source": "UM, HE'S MY MOM'S BOYFRIEND.",
+      "reference": "UM، وہ میری ماں اور پریمی کے.",
+      "Model 1 (beam)": "<unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>",
+      "Model 2 (Marian)": "Sangmin، وہ میری ماں کے دوست ہے."
+    },
+    {
+      "source": "Those [believers] who responded to Allah and the Messenger after injury had struck them. For those who did good among them and feared Allah is a great reward -",
+      "reference": "جن لوگوں نے زخم کھانے کے بعد بھی اللہ اور رسول کی پکار پر لبیک کہا اُن میں جو اشخاص نیکوکار اور پرہیز گار ہیں اُن کے لیے بڑا اجر ہے",
+      "Model 1 (beam)": "بیشک جو لوگ اللہ اور اس کے رسول کی فرمانبرداری کرتے ہیں ان کے لیے تو ان کے لیے بہتر ہیں اور بے شک الله نیکی کرنے والا اجر ہے",
+      "Model 2 (Marian)": "جن لوگوں نے زخم کھا چکنے کے بعد بھی اللہ اور رسول (صلی اللہ علیہ وآلہ وسلم) کے حکم پر لبیک کہا، اُن میں جو صاحبانِ اِحسان ہیں اور پرہیزگار ہیں، ان کے لئے بڑا اَجر ہے،"
+    },
+    {
+      "source": "Family lives in Kuwait. We've been listening in on their calls.",
+      "reference": "فون کال سننے سے پتہ چلا کہ اس کا خاندان کویت میں ہے",
+      "Model 1 (beam)": "<unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>",
+      "Model 2 (Marian)": "ہم نے ان کے فون پر سن رہے ہیں."
+    },
+    {
+      "source": "As a fellow member of the artist community, I can testify that there is hardly an artist in this country who has not received a death threat for some reason or the other.",
+      "reference": "فنکار برادری کے ایک رکن کی حیثیت سے میں پوری ذمہ داری سے یہ بات کہہ رہا ہوں کہ اس ملک میں شائد ہی کوئی فنکار ایسا ہو کہ جسے کسی نہ کسی وجہ سے قتل کی دھمکی نہ ملی ہو۔",
+      "Model 1 (beam)": "<unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>",
+      "Model 2 (Marian)": "مَیں اِس بات کی تصدیق کر سکتا ہوں کہ اس مُلک میں کوئی مشرک نہیں جس کو کسی وجہ سے موت کا خطرہ نہ ہو ۔"
+    },
+    {
+      "source": "Six gunmen dressed in paramilitary uniforms entered the Army Public School in Peshawar, with only murder on their minds. More than a hundred and thirty innocent, beautiful, and hopeful children had their lives snatched from them in the most terrifying way possible.",
+      "reference": "کچھ ہی دیر بعد میرے شوہر نے مجھے ایک ایس ایم ایس کیا ،اس نے لکھا کہ ہم جب ایسی ہی عمر میں تھےاور صبح ہی صبح اسکول میں اسمبلی میں کھڑے ہوتے تھے تو ہم ایسے کسی واقعے کا، تصور بھی نہیں کرسکتے تھے۔",
+      "Model 1 (beam)": "<unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>",
+      "Model 2 (Marian)": "ایس آئی ایس آئی ایس آئی اے میں چھ بندوقیں اسکول میں داخل ہوئیں، اپنے دماغ پر صرف ایک سو اور تیس سے زائد زخمی ہوئے، اور بچوں کو امید ہے کہ وہ ان سے سب سے زیادہ خوفناک طریقے سے اپنی جانیں چھین لیں."
+    },
+    {
+      "source": "He created man",
+      "reference": "انسان کو پیدا کیا ہے",
+      "Model 1 (beam)": "اس نے انسان کو پیدا کیا ہے",
+      "Model 2 (Marian)": "اسی نے انسان کو پیدا کیا۔"
+    },
+    {
+      "source": "paper size",
+      "reference": "paper size",
+      "Model 1 (beam)": "<unk> <unk> <unk> <unk> <unk>",
+      "Model 2 (Marian)": "کاغذ کا سائز"
+    },
+    {
+      "source": "paper size",
+      "reference": "paper size",
+      "Model 1 (beam)": "<unk> <unk> <unk> <unk> <unk>",
+      "Model 2 (Marian)": "کاغذ کا سائز"
+    },
+    {
+      "source": "WHEN THE SKY is split asunder,",
+      "reference": "جب آسمان شگافتہ ہوجائے گا",
+      "Model 1 (beam)": "اور جب آسمان پھٹ جائے گا تو آسمان پھٹ جائے گا",
+      "Model 2 (Marian)": "جب آسمان پھٹ جائے گا"
+    }
+  ],
+  "demo": {
+    "source": "I am going to the market to buy some fruit.",
+    "model1": "میں نے اپنے لئے لڑکے کی طرف سے صاف صاف صاف پیغام ہوں"
+  }
+}

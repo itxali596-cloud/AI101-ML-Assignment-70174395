@@ -512,16 +512,17 @@ def build_c1():
             f"{fmt(g['sacreBLEU'],2) if g else '-'} greedy), which is expected: it was pretrained on "
             f"large parallel corpora and may even have seen OPUS-style data, so part of the gap is "
             f"contamination rather than architecture. Within Model 1, beam search changes sacreBLEU from "
-            f"{fmt(g['sacreBLEU'],2) if g else '-'} to {fmt(b['sacreBLEU'],2) if b else '-'}, a small "
-            f"gain that can also make output more generic.", BODY))
+            f"{fmt(g['sacreBLEU'],2) if g else '-'} to {fmt(b['sacreBLEU'],2) if b else '-'}, a "
+            f"consistent gain that can also make output more generic.", BODY))
         f.append(P(
             f"The dominant Model 1 errors are untranslated/&lt;unk&gt; tokens (share "
             f"{m['unk_share']:.3f}) and immediate word repetition (share {m['repeat_share']:.3f}), both "
-            f"symptoms of the capped word-level vocabulary and the small training subset. The Urdu OOV "
-            f"rate ({m['oov_ur']:.3f}) is much higher than English ({m['oov_en']:.3f}) because of "
-            f"agglutinative morphology; a BPE/SentencePiece vocabulary would reduce this. Quality falls "
-            f"as sentences get longer, and beam search helps least there because the decoder has more "
-            f"room to repeat or hallucinate.", BODY))
+            f"symptoms of the capped word-level vocabulary and the small training subset. Test OOV is "
+            f"{m['oov_en']:.3f} for English and {m['oov_ur']:.3f} for Urdu, so vocabulary coverage is "
+            f"the main bottleneck on both sides; a BPE/SentencePiece vocabulary would reduce it. By "
+            f"source length the from-scratch model is weakest on short sentences and improves as "
+            f"sentences get longer (Table 4), while MarianMT stays stable across buckets; beam search "
+            f"helps Model 1 at every length.", BODY))
     else:
         f.append(P("Run the notebook to populate the analysis with the actual metrics.", BODY))
     f.append(P("7. Conclusion", SECT))
