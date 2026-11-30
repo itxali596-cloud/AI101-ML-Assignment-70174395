@@ -1,0 +1,15 @@
+# Core (A1, B3)
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.3
+matplotlib>=3.7
+seaborn>=0.12
+jupyter
+nbconvert
+
+# Pool C (C1)
+torch>=2.1
+datasets>=2.14
+transformers>=4.35
+sentencepiece>=0.1.99
+sacrebleu>=2.3

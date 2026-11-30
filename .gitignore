@@ -1,0 +1,32 @@
+# Data (never commit datasets)
+data/*.csv
+data/*.zip
+data/*.gz
+data/*.jsonl
+**/data/*.csv
+**/data/*.zip
+
+# Large model files / checkpoints
+*.pt
+*.pth
+*.h5
+*.pkl
+*.joblib
+*.bin
+*.safetensors
+
+# Environments
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+
+# Notebook / editor cruft
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+.idea/
+
+# Kaggle working dirs
+C1_EN_UR_Translation/kaggle/output/
