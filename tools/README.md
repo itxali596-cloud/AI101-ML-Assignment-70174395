@@ -12,6 +12,11 @@ Produces `A1_Breast_Cancer/figures/*.png` and `A1_Breast_Cancer/metrics.json`.
 
 ## 2. B3 — Clothing Reviews (Kaggle data, CPU)
 
+> B3 builds a large sparse TF-IDF matrix and fits 12 pipelines. It needs roughly
+> 4–6 GB of RAM; if your laptop is low on memory, run it on **Kaggle** or **Colab**
+> (the assignment recommends this for large TF-IDF matrices). `n_jobs=1` is set on
+> purpose so the notebook also runs on Windows without joblib worker crashes.
+
 Put the CSV here:
 
 ```text
